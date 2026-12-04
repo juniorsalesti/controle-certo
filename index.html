@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle Certo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE occasion: a product landing page built to convert, warm and direct, no hype
+   IDEA the spreadsheet itself: the hero is the real Painel cycling through the four profiles on a ruled-grid green ground
+   PICTURE a large live mock-up of the Painel with a floating "sobrou" result tag; it auto-plays until the visitor picks a profile
+   COLOUR deep product green ground, white and pale mint below, highlighter yellow reserved for every buy button
+   TYPE Sora 800 display + Inter text
+   LAYOUT headline, outcomes and offer across the top, mock-up full width under them; phones: headline, button, mock-up, sticky buy bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1613);--ink:light-dark(#10201b,#e6efeb);--mute:light-dark(#4d5f58,#a5b8b0);--soft:light-dark(#eaf4ef,#13241e);--line:light-dark(#d5e3dc,#25392f);--card:light-dark(#ffffff,#16241f);--green:#0b3d2e;--green2:#0f6e56;--gtxt:light-dark(#0f6e56,#6fdc9c);--hi:#ffd84d;--no:light-dark(#b03a2e,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.c{text-align:center}
+.sub{color:var(--mute);font-size:18px;margin-top:12px;max-width:62ch}
+.c .sub{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:12px;background:var(--hi);color:#1a1a00;font:700 18px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 3px 0 #c9a400;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{flex:none}
+.btn:focus-visible,.tab:focus-visible,summary:focus-visible,.see:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.micro{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:12px;color:var(--mute)}
+.micro span::before{content:"✓ ";font-weight:700;color:var(--gtxt)}
+.c .micro{justify-content:center}
+nav{position:sticky;top:0;z-index:6;background:var(--green);color:#fff;border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{font:800 19px Sora,sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--hi);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.links{display:flex;gap:18px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;opacity:.85}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px;box-shadow:none}
+.hero{color:#fff;padding-bottom:0;background:linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/100% 36px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/120px 100%,radial-gradient(ellipse at 80% 0,#14614a,transparent 60%),var(--green)}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,58px)}
+.lead{font-size:19px;color:#d6ebe2;margin-top:18px;max-width:56ch}
+.wins{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:17px}
+.wins li{display:flex;gap:10px;align-items:baseline}
+.wins li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--hi);color:var(--green);font-weight:800;font-size:13px;transform:translateY(3px)}
+.offer{background:#fff;color:#10201b;border-radius:18px;padding:26px;box-shadow:0 24px 60px #00000040}
+.offer .tag{display:inline-block;background:#e3f1ec;color:#0f6e56;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.price{font:800 54px Sora,sans-serif;letter-spacing:-.03em;margin-top:10px;line-height:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.price small{font:600 18px Inter,sans-serif;letter-spacing:0;color:#4d5f58;white-space:nowrap}
+.day{color:#4d5f58;font-size:15px;margin:8px 0 18px}
+.offer .btn,.buy .btn{width:100%}
+.offer .micro{color:#4d5f58}
+.offer .micro span::before{color:#0f6e56}
+.picker{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:48px 0 14px}
+.picker>span{font-weight:600;margin-right:6px}
+.tab{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff40;background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.tab[aria-pressed=true]{background:#fff;color:var(--green);border-color:#fff}
+.tab b{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--hi)}
+.tab[aria-pressed=true].run b{animation:fill 4.5s linear forwards}
+@keyframes fill{to{width:100%}}
+.stage{position:relative}
+.sheet{background:var(--card);color:var(--ink);border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -20px 60px #00000030}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);flex-wrap:wrap}
+.bar b{color:var(--ink)}
+.cell{border:1px solid #e5d48a;background:#fff4cc;color:#3b3000;padding:3px 10px;border-radius:4px;font-weight:600;white-space:nowrap}
+.body{padding:18px 16px 8px;display:grid;gap:18px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.k{background:var(--soft);border-radius:10px;padding:14px}
+.k p{font-size:13px;color:var(--mute);font-weight:600}
+.k strong{display:block;font:700 clamp(20px,2.4vw,27px) Sora,sans-serif;letter-spacing:-.02em;margin:4px 0 2px;white-space:nowrap}
+.k em{font-style:normal;font-size:13px;color:var(--mute)}
+.k.win{background:var(--green2);color:#fff}
+.k.win p,.k.win em{color:#d6ebe2}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.panel h4{margin:0 0 10px;font:700 15px Inter,sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.row .t{height:12px;border-radius:3px;background:var(--soft)}
+.row .t i{display:block;height:100%;border-radius:3px;background:var(--green2);transition:width .5s}
+.row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.who .row{grid-template-columns:minmax(0,1fr) max-content}
+.sheets{display:flex;gap:2px;padding:0 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);overflow-x:auto}
+.sheets span{padding:8px 14px;white-space:nowrap}
+.sheets .on{background:var(--soft);color:var(--ink);font-weight:700;border-bottom:3px solid var(--green2)}
+.note{font-size:13px;color:var(--mute);padding:6px 16px 12px}
+.float{position:absolute;right:-10px;top:-26px;background:var(--hi);color:#1a1a00;border-radius:12px;padding:10px 14px;font-weight:700;box-shadow:0 10px 30px #00000040;transform:rotate(3deg);z-index:2;white-space:nowrap}
+.float small{display:block;font-weight:500;font-size:13px}
+.strip{background:var(--green);color:#d6ebe2;padding:16px max(5vw,16px);border-top:1px solid #ffffff1a}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;font-size:15px}
+.strip b{color:#fff}
+.ident{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:32px auto 0;max-width:900px}
+.ident div{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:18px;font-size:17px}
+.ident div::before{content:"";flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--gtxt);background:linear-gradient(45deg,transparent 45%,var(--gtxt) 45% 58%,transparent 58%),linear-gradient(-45deg,transparent 45%,var(--gtxt) 45% 58%,transparent 58%);margin-top:2px}
+.turn{max-width:760px;margin:32px auto 0;text-align:center;font-size:20px}
+.turn b{background:linear-gradient(transparent 60%,#ffd84d99 60%)}
+.ctaw{margin-top:28px;text-align:center}
+.soft{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font:800 17px Sora,sans-serif;margin-bottom:14px}
+.steps h3{margin-bottom:6px}
+.steps p,.prof p,.faq p,.fit p{color:var(--mute)}
+.prof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.prof div{border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start;background:var(--card)}
+.prof h3{color:var(--gtxt)}
+.prof ul{margin:4px 0 6px;padding-left:18px;font-size:15px}
+.see{justify-self:start;background:none;border:0;padding:8px 0;min-height:44px;color:var(--gtxt);font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.cmp{overflow-x:auto;margin-top:32px}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{font:700 14px Inter,sans-serif;color:var(--mute);vertical-align:bottom}
+.me{background:var(--soft);color:var(--ink)}
+thead .me{background:var(--green);color:#fff;border-radius:12px 12px 0 0;font-size:16px}
+.y{color:var(--gtxt);font-weight:800;font-size:18px}
+.n{color:var(--no);font-weight:700}
+.p{color:var(--mute);font-size:14px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.fit div{border-radius:16px;padding:24px;border:1px solid var(--line)}
+.fit .yes{border:2px solid var(--green2)}
+.fit h3{margin-bottom:12px}
+.fit ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.get{margin-top:32px}
+.get ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+.bon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.bon div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.bon i{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--hi);color:#1a1a00;font:800 20px Sora,sans-serif;font-style:normal;margin-bottom:14px;transform:rotate(-4deg)}
+.bon h3{margin-bottom:8px}
+.bon p{color:var(--mute);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px;margin:32px auto 0;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:6px;position:relative}
+.plan h3{font-size:24px}
+.plan .for{color:var(--mute)}
+.plan .price small{color:var(--mute)}
+.plan .day{color:var(--gtxt);font-weight:600;margin:4px 0 0}
+.plan ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:9px;flex:1}
+.plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
+.plan li::before{content:"✓";font-weight:800;color:var(--gtxt)}
+.plan li.off{color:var(--mute);text-decoration:line-through;opacity:.7}
+.plan li.off::before{content:"✕";color:var(--mute)}
+.plan .btn{width:100%}
+.plan .micro{justify-content:center}
+.best{background:var(--green);color:#fff;border:3px solid var(--hi);box-shadow:0 24px 60px #0b3d2e40}
+.best .for,.best .price small,.best .micro{color:#d6ebe2}
+.best .day{color:var(--hi)}
+.best li::before,.best .micro span::before{color:var(--hi)}
+.flag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--hi);color:#1a1a00;font-weight:800;font-size:14px;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.pay2{text-align:center;color:var(--mute);font-size:14px;margin-top:20px}
+.get li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}
+.get li::before{content:"✓";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green2);color:#fff;font-weight:700;font-size:14px}
+.get li span{color:var(--mute);display:block;font-size:15px}
+.buy{background:var(--green);color:#fff;border-radius:20px;padding:30px;position:sticky;top:84px}
+.buy .price small{color:#cfe5db}
+.buy .day{color:#d6ebe2}
+.buy .micro{color:#d6ebe2}
+.buy .micro span::before{color:var(--hi)}
+.pay{font-size:14px;color:#cfe5db;margin-top:14px;padding-top:14px;border-top:1px solid #ffffff26}
+.guar{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center;max-width:860px;margin:0 auto;border:2px dashed var(--line);border-radius:20px;padding:28px}
+.guar p{color:var(--mute);margin-top:8px}
+.faq{max-width:820px;margin:32px auto 0}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;min-height:44px}
+details p{padding:0 0 16px}
+.end{background:var(--green);color:#fff;text-align:center}
+.end h2{max-width:22ch;margin:0 auto 14px}
+.end p{color:#d6ebe2;margin-bottom:24px}
+.end .micro{color:#d6ebe2;justify-content:center}
+.end .micro span::before{color:var(--hi)}
+footer{background:#08291f;color:#a9c9bc;font-size:14px;padding:28px max(5vw,16px) 96px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--green);color:#fff;padding:10px max(4vw,12px);display:flex;align-items:center;gap:14px;justify-content:center;box-shadow:0 -8px 24px #00000035;transform:translateY(110%);transition:transform .3s}
+.dock.on{transform:none}
+.dock span{font-weight:600}
+.dock .btn{min-height:46px;font-size:16px;padding:0 20px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.prof,.bon{grid-template-columns:repeat(2,minmax(0,1fr))}.get{grid-template-columns:minmax(0,1fr)}.buy{position:static}.links{display:none}nav .btn{margin-left:auto}.float{right:8px}}
+@media(max-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.steps,.ident,.fit,.plans,.get ul{grid-template-columns:minmax(0,1fr)}.best{order:-1}.guar{grid-template-columns:minmax(0,1fr);text-align:center}.guar svg{margin:0 auto}}
+@media(max-width:600px){.prof,.bon{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) max-content}.hero h1{font-size:32px}.lead{font-size:17px}.dock span{display:none}.dock .btn{width:100%}.float{position:static;display:inline-block;transform:none;margin-bottom:12px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#topo"><i></i>Controle Certo</a>
+  <div class="links"><a href="#como">Como funciona</a><a href="#perfis">Perfis</a><a href="#bonus">Bônus</a><a href="#comprar">Planos</a><a href="#duvidas">Dúvidas</a></div>
+  <a class="btn" href="#comprar">Quero a minha</a>
+</div></nav>
+
+<header class="band hero" id="topo"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Você ganha, gasta, e no fim do mês não sabe para onde foi o dinheiro.</h1>
+      <p class="lead">O Controle Certo é a planilha que se adapta à sua vida e te mostra, em um painel simples, exatamente o que acontece com cada real.</p>
+      <ul class="wins">
+        <li>Descubra quanto sobra de verdade no seu mês</li>
+        <li>Veja os gastos que estão drenando seu dinheiro</li>
+        <li>Anote um gasto em segundos, até pelo celular</li>
+      </ul>
+    </div>
+    <div class="offer" id="oferta">
+      <span class="tag">4 planilhas em 1</span>
+      <div class="price"><small>a partir de</small> R$ 10 <small>pagamento único</small></div>
+      <p class="day">Ou leve o combo completo com 4 bônus por R$ 27. Sem mensalidade.</p>
+      <a class="btn" href="#comprar">Ver os planos <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="micro"><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
+    </div>
+  </div>
+
+  <div class="picker" role="group" aria-label="Perfil da planilha">
+    <span>Veja a planilha se adaptar:</span>
+    <button class="tab" id="p0" aria-pressed="true">Pessoal<b></b></button>
+    <button class="tab" id="p1" aria-pressed="false">Casal / Família<b></b></button>
+    <button class="tab" id="p2" aria-pressed="false">MEI / Autônomo<b></b></button>
+    <button class="tab" id="p3" aria-pressed="false">Pequena Empresa<b></b></button>
+  </div>
+
+  <div class="stage">
+    <div class="float" id="float">Sobrou R$ 1.120<small>e agora você sabe por quê</small></div>
+    <div class="sheet" aria-live="polite">
+      <div class="bar"><b>Painel</b> · Seu perfil <span class="cell" id="cPerfil">Pessoal</span> Mês <span class="cell">Março</span></div>
+      <div class="body">
+        <div class="cards" id="cards"></div>
+        <div class="grid2">
+          <div class="panel"><h4>Para onde foi o dinheiro</h4><div id="cats"></div></div>
+          <div class="panel who"><h4 id="whoT">Divisão por: Quem</h4><div id="who"></div></div>
+        </div>
+      </div>
+      <p class="note">Números ilustrativos. Na sua planilha, o painel é calculado a partir dos seus lançamentos.</p>
+      <div class="sheets"><span>Início</span><span>Lançamentos</span><span class="on">Painel</span><span>Categorias</span></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+  <span>Feita para o Brasil: <b>Pix</b></span><span><b>13º salário</b></span><span><b>DAS-MEI</b></span><span><b>Conta PJ e PF</b></span><span><b>Google Planilhas e Excel</b></span>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <h2 class="c">Você se reconhece em alguma dessas?</h2>
+  <div class="ident">
+    <div>O salário cai e em poucos dias parece que já acabou.</div>
+    <div>Você sabe que gasta demais, mas não sabe com o quê.</div>
+    <div>Já começou uma planilha e largou em duas semanas.</div>
+    <div>O dinheiro do negócio e o seu estão todos misturados.</div>
+  </div>
+  <p class="turn">Não é falta de disciplina. <b>É falta de uma ferramenta feita para a sua vida</b>, simples o bastante para você continuar usando.</p>
+  <div class="ctaw"><a class="btn" href="#comprar">Quero ter o controle do meu dinheiro</a></div>
+</div></section>
+
+<section class="band soft" id="como"><div class="wrap">
+  <h2 class="c">Comece hoje, em 5 minutos</h2>
+  <p class="sub c">Sem curso, sem fórmula, sem conhecimento de planilha.</p>
+  <div class="steps">
+    <div><h3>Escolha seu perfil</h3><p>Pessoal, Casal, MEI ou Empresa. A planilha troca categorias, colunas e indicadores sozinha.</p></div>
+    <div><h3>Anote entradas e saídas</h3><p>Data, descrição, categoria e valor. Se é receita ou despesa, a planilha descobre pela categoria.</p></div>
+    <div><h3>Abra o painel</h3><p>Escolha o mês e veja quanto sobrou, onde você mais gasta, as contas pendentes e o resumo do ano em gráfico.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="perfis"><div class="wrap">
+  <h2 class="c">Uma planilha, quatro jeitos de usar</h2>
+  <p class="sub c">Você não paga por quatro produtos. Você leva os quatro e usa o que fizer sentido, hoje e no futuro.</p>
+  <div class="prof">
+    <div><h3>Pessoal</h3><p>Para parar de chegar no fim do mês no vermelho.</p><ul><li>20 categorias do dia a dia</li><li>Taxa de economia do mês</li><li>Limite de gasto por categoria</li></ul><button class="see" data-p="0">Ver no painel ↑</button></div>
+    <div><h3>Casal / Família</h3><p>Para dividir as contas sem discussão.</p><ul><li>“Quem pagou” com o nome de cada um</li><li>Filhos, escola e viagens</li><li>Quanto sobrou para vocês</li></ul><button class="see" data-p="1">Ver no painel ↑</button></div>
+    <div><h3>MEI / Autônomo</h3><p>Para separar o dinheiro do negócio do seu.</p><ul><li>Conta PJ ou PF em cada lançamento</li><li>DAS, taxas e mercadorias</li><li>Quanto do limite do MEI você já usou</li></ul><button class="see" data-p="2">Ver no painel ↑</button></div>
+    <div><h3>Pequena Empresa</h3><p>Para enxergar o lucro de verdade.</p><ul><li>Folha, encargos e impostos</li><li>Faturamento e lucro do mês</li><li>Margem: quanto de cada real vira lucro</li></ul><button class="see" data-p="3">Ver no painel ↑</button></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="comparar"><div class="wrap">
+  <h2 class="c">Por que não usar só o app do banco?</h2>
+  <p class="sub c">Porque ele só enxerga um banco, e ninguém mantém um caderno por muito tempo.</p>
+  <div class="cmp"><table>
+    <thead><tr><th></th><th>Caderno ou cabeça</th><th>App do banco</th><th>Planilha genérica</th><th class="me">Controle Certo</th></tr></thead>
+    <tbody>
+      <tr><td>Mostra para onde foi o dinheiro</td><td class="n">Não</td><td class="p">Só de um banco</td><td class="p">Se você montar</td><td class="me y">✓</td></tr>
+      <tr><td>Junta todas as contas e o dinheiro vivo</td><td class="p">Às vezes</td><td class="n">Não</td><td class="y">✓</td><td class="me y">✓</td></tr>
+      <tr><td>Se adapta a casal, MEI ou empresa</td><td class="n">Não</td><td class="n">Não</td><td class="n">Não</td><td class="me y">✓</td></tr>
+      <tr><td>Separa PJ e PF</td><td class="n">Não</td><td class="n">Não</td><td class="p">Se você montar</td><td class="me y">✓</td></tr>
+      <tr><td>Painel pronto com resumo do ano</td><td class="n">Não</td><td class="p">Parcial</td><td class="n">Não</td><td class="me y">✓</td></tr>
+      <tr><td>Sem mensalidade</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="me y">✓</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 class="c">É para você?</h2>
+  <div class="fit">
+    <div class="yes"><h3>É para você se…</h3><ul><li>quer saber para onde vai o seu dinheiro todo mês</li><li>já tentou se organizar e desistiu porque era complicado</li><li>divide as contas da casa e quer clareza</li><li>é MEI ou tem um pequeno negócio e mistura as finanças</li></ul></div>
+    <div><h3>Não é para você se…</h3><ul><li>procura um aplicativo que lê o extrato do banco sozinho</li><li>precisa de um sistema de gestão com nota fiscal e estoque</li><li>não está disposto a anotar seus gastos alguns minutos por semana</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+  <h2 class="c">O que vem na planilha</h2>
+  <div class="get">
+    <ul>
+      <li><div><b>Planilha Controle Certo com 4 perfis</b><span>Pessoal, Casal / Família, MEI / Autônomo e Pequena Empresa, tudo no mesmo arquivo.</span></div></li>
+      <li><div><b>Painel mensal automático</b><span>Entradas, saídas, saldo, contas pendentes e gastos por categoria, com alerta quando passar do limite.</span></div></li>
+      <li><div><b>Resumo do ano com gráfico</b><span>Mês a mês, com saldo acumulado a partir do que você tem hoje.</span></div></li>
+      <li><div><b>Até 1.000 lançamentos com listas prontas</b><span>Categoria, forma de pagamento e status escolhidos na lista, sem digitar.</span></div></li>
+      <li><div><b>Google Planilhas e Excel</b><span>No Google, funciona também no celular. Você recebe o link para fazer a sua cópia.</span></div></li>
+      <li><div><b>Passo a passo dentro da planilha</b><span>A aba Início explica tudo, sem precisar saber fórmulas.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="bonus"><div class="wrap">
+  <h2 class="c">4 bônus para ir além do controle</h2>
+  <p class="sub c">Saber para onde vai o dinheiro é o primeiro passo. Os bônus te ajudam com o próximo: sair das dívidas, guardar e cobrar o preço certo.</p>
+  <div class="bon">
+    <div><i>1</i><h3>Planilha Adeus Dívidas</h3><p>Liste suas dívidas e veja qual pagar primeiro, quanto tempo falta e quanto de juros você economiza ao antecipar.</p></div>
+    <div><i>2</i><h3>Planilha Reserva e Metas</h3><p>Calcule sua reserva de emergência e quanto guardar por mês para cada sonho: viagem, carro, casa.</p></div>
+    <div><i>3</i><h3>Calculadora Preço Certo</h3><p>Para MEI e autônomo: some custos, taxas e seu tempo e descubra por quanto vender sem ter prejuízo.</p></div>
+    <div><i>4</i><h3>Guia Primeiro Mês no Controle</h3><p>Um roteiro de 7 dias em PDF para montar sua planilha, achar os vazamentos e fechar o primeiro mês no azul.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="comprar"><div class="wrap">
+  <h2 class="c">Escolha seu plano</h2>
+  <p class="sub c">Pagamento único nos dois. Garantia de 7 dias nos dois.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Essencial</h3>
+      <p class="for">Só a planilha, para começar a se organizar.</p>
+      <div class="price">R$ 10 <small>pagamento único</small></div>
+      <ul>
+        <li>Planilha Controle Certo com 4 perfis</li>
+        <li>Painel mensal e resumo do ano</li>
+        <li>Google Planilhas e Excel</li>
+        <li class="off">Planilha Adeus Dívidas</li>
+        <li class="off">Planilha Reserva e Metas</li>
+        <li class="off">Calculadora Preço Certo</li>
+        <li class="off">Guia Primeiro Mês no Controle</li>
+      </ul>
+      <a class="btn ghost" href="https://pay.kiwify.com.br/IAmI48b" id="ckBasic">Quero só a planilha</a>
+    </div>
+    <div class="plan best">
+      <span class="flag">Recomendado</span>
+      <h3>Completo</h3>
+      <p class="for">A planilha e os 4 bônus para sair do aperto de vez.</p>
+      <div class="price">R$ 27 <small>pagamento único</small></div>
+      <p class="day">Só R$ 17 a mais para levar os 4 bônus.</p>
+      <ul>
+        <li>Planilha Controle Certo com 4 perfis</li>
+        <li>Painel mensal e resumo do ano</li>
+        <li>Google Planilhas e Excel</li>
+        <li><span><b>Bônus 1:</b> Planilha Adeus Dívidas</span></li>
+        <li><span><b>Bônus 2:</b> Planilha Reserva e Metas</span></li>
+        <li><span><b>Bônus 3:</b> Calculadora Preço Certo</span></li>
+        <li><span><b>Bônus 4:</b> Guia Primeiro Mês no Controle</span></li>
+      </ul>
+      <a class="btn" href="https://pay.kiwify.com.br/HN9FJiX" id="ckFull">Quero o Completo <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="micro"><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
+    </div>
+  </div>
+  <p class="pay2">Pagamento seguro pela Kiwify, por Pix, cartão ou boleto. Você recebe o acesso por e-mail.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="guar">
+    <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8l42 15v31c0 28-18 48-42 58C36 102 18 82 18 54V23z" fill="#ffd84d"/><path d="M60 20l31 11v23c0 21-13 36-31 44-18-8-31-23-31-44V31z" fill="#0f6e56"/><text x="60" y="66" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="30" fill="#fff">7</text><text x="60" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff">DIAS</text></svg>
+    <div><h2 style="font-size:clamp(24px,3vw,32px)">Risco zero para você</h2><p>Use a planilha por até 7 dias. Se não gostar, peça o reembolso dentro do prazo e receba 100% do valor de volta, sem precisar explicar o motivo.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="duvidas"><div class="wrap">
+  <h2 class="c">Dúvidas frequentes</h2>
+  <div class="faq">
+    <details open><summary>Preciso saber mexer em planilha?</summary><p>Não. Você escolhe opções em listas e digita data, descrição e valor. Todas as contas já são feitas pelas fórmulas.</p></details>
+    <details><summary>Funciona no celular?</summary><p>Sim, pelo aplicativo Google Planilhas, que é gratuito. Para ver o painel completo, a tela do computador é mais confortável.</p></details>
+    <details><summary>Como eu recebo a planilha?</summary><p>Logo depois da compra, você recebe por e-mail o link. Ao abrir, clique em “Fazer uma cópia” e a planilha passa a ser sua. A versão em Excel vem junto.</p></details>
+    <details><summary>Quanto tempo leva por semana?</summary><p>Anotar um gasto leva segundos. Quem anota tudo de uma vez costuma levar poucos minutos por semana.</p></details>
+    <details><summary>Posso mudar de perfil depois?</summary><p>Pode. Basta escolher outro perfil na aba Início. Se já tiver lançamentos, revise as categorias deles, porque cada perfil tem as suas.</p></details>
+    <details><summary>Meus dados ficam com quem?</summary><p>Com você. A planilha fica no seu Google Drive ou no seu computador. Ninguém mais tem acesso.</p></details>
+    <details><summary>Qual a diferença entre o Essencial e o Completo?</summary><p>Os dois trazem a mesma planilha Controle Certo, com os 4 perfis. O Completo inclui também os 4 bônus: Planilha Adeus Dívidas, Planilha Reserva e Metas, Calculadora Preço Certo e o Guia Primeiro Mês no Controle.</p></details>
+    <details><summary>É assinatura?</summary><p>Não. Você paga uma vez e o que você comprou é seu para sempre.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso dentro desse prazo e receba o valor integral.</p></details>
+  </div>
+</div></section>
+
+<section class="band end"><div class="wrap">
+  <h2>No próximo fim de mês, você vai saber para onde foi cada real.</h2>
+  <p>Escolha seu perfil, anote seus gastos e deixe o painel fazer as contas.</p>
+  <a class="btn" href="#comprar">Escolher meu plano</a>
+  <div class="micro"><span>A partir de R$ 10</span><span>Garantia de 7 dias</span><span>Pagamento único</span></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Controle Certo</span>
+  <span>Planilha para organização financeira. Não é consultoria financeira.</span>
+</div></footer>
+
+<div class="dock" id="dock" aria-hidden="true"><span>Controle Certo · a partir de R$ 10 · garantia de 7 dias</span><a class="btn" href="#comprar" tabindex="-1">Ver os planos</a></div>
+
+<script>
+{
+const P=[
+ {n:"Pessoal",who:"Quem",k:[["Entradas do mês",4500],["Saídas do mês",null],["Quanto sobrou","s"],["Taxa de economia","r","da sua renda ficou com você"]],
+  c:[["Moradia",1500],["Mercado",820],["Transporte / Combustível",410],["Restaurantes / Delivery",290],["Assinaturas / Streaming",120],["Outras despesas",240]],
+  w:[["Eu",null]],f:["Sobrou","e agora você sabe por quê"]},
+ {n:"Casal / Família",who:"Quem pagou",k:[["Entradas do casal",9200],["Saídas do mês",null],["Quanto sobrou para vocês","s"],["Taxa de economia","r","da renda da família ficou com vocês"]],
+  c:[["Moradia",2400],["Mercado",1450],["Filhos / Escola",1300],["Transporte / Combustível",780],["Lazer em família",520],["Outras despesas",900]],
+  w:[["Ana",3100],["Bruno",2650],["Conjunto",1600]],f:["Sobrou","e cada um sabe o que pagou"]},
+ {n:"MEI / Autônomo",who:"Conta (PJ / PF)",k:[["Entradas do mês",7800],["Saídas do mês",null],["Resultado do mês","s"],["Uso do limite MEI (ano)","m","do limite anual de faturamento"]],
+  c:[["Mercadorias / Matéria-prima",1600],["Moradia",1100],["Marketing / Anúncios",450],["Taxas (maquininha)",390],["DAS-MEI",85],["Outras despesas",325]],
+  w:[["PJ (negócio)",2525],["PF (pessoal)",1425]],ano:31185,lim:81000,f:["Resultado","com PJ e PF separados"]},
+ {n:"Pequena Empresa",who:"Origem",k:[["Faturamento do mês",48000],["Saídas do mês",null],["Lucro do mês","s"],["Margem do mês","r","de cada R$ 1 vendido virou lucro"]],
+  c:[["Fornecedores / Mercadorias",17500],["Folha de pagamento",11200],["Encargos (INSS, FGTS)",3400],["Aluguel",3200],["Impostos sobre vendas",2900],["Outras despesas",3100]],
+  w:[["Empresa",36800],["Sócios",4500]],f:["Lucro","de verdade, depois de tudo"]}
+];
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const pct=v=>(v*100).toLocaleString("pt-BR",{maximumFractionDigits:1,minimumFractionDigits:1})+"%";
+const $=id=>document.getElementById(id);
+let cur=0,auto=true,timer=null;
+const show=i=>{
+  cur=i;const p=P[i];
+  const out=p.c.reduce((a,x)=>a+x[1],0),inn=p.k[0][1],s=inn-out;
+  const val=k=>k[1]==="s"?brl(s):k[1]==="r"?pct(s/inn):k[1]==="m"?pct(p.ano/p.lim):k[1]===null?brl(out):brl(k[1]);
+  const sub=k=>k[2]||(k[1]==="s"?"fechou o mês no azul":k[1]===null?"tudo o que saiu no mês":"tudo o que entrou no mês");
+  $("cards").innerHTML=p.k.map(k=>`<div class="k${k[1]==="s"?" win":""}"><p>${k[0]}</p><strong>${val(k)}</strong><em>${sub(k)}</em></div>`).join("");
+  const max=Math.max(...p.c.map(x=>x[1]));
+  $("cats").innerHTML=p.c.map(x=>`<div class="row"><span>${x[0]}</span><span class="t"><i style="width:${(x[1]/max*100).toFixed(1)}%"></i></span><b>${brl(x[1])}</b></div>`).join("");
+  $("whoT").textContent="Divisão por: "+p.who;
+  $("who").innerHTML=p.w.map(x=>`<div class="row"><span>${x[0]}</span><b>${brl(x[1]===null?out:x[1])} em saídas</b></div>`).join("");
+  $("cPerfil").textContent=p.n;
+  $("float").innerHTML=`${p.f[0]} ${brl(s)}<small>${p.f[1]}</small>`;
+  P.forEach((_,j)=>{const t=$("p"+j);t.setAttribute("aria-pressed",j===i?"true":"false");t.classList.remove("run");});
+  if(auto){const t=$("p"+i);void t.offsetWidth;t.classList.add("run");}
+};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tick=()=>{if(auto)show((cur+1)%P.length);};
+const stop=()=>{auto=false;clearInterval(timer);P.forEach((_,j)=>$("p"+j).classList.remove("run"));};
+P.forEach((_,j)=>$("p"+j).addEventListener("click",()=>{stop();show(j);}));
+document.querySelectorAll(".see").forEach(b=>b.addEventListener("click",()=>{stop();show(+b.dataset.p);$("topo").scrollIntoView({behavior:reduce?"auto":"smooth"});}));
+if(reduce)auto=false;
+show(0);
+if(auto)timer=setInterval(tick,4500);
+const dock=$("dock");
+const io=new IntersectionObserver(es=>{for(const e of es){const on=!e.isIntersecting;dock.classList.toggle("on",on);dock.setAttribute("aria-hidden",on?"false":"true");dock.querySelector("a").tabIndex=on?0:-1;}});
+io.observe($("oferta"));
+}
+</script>
+</body>
+</html>
